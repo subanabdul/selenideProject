@@ -1,21 +1,19 @@
 package tests;
 
+import com.codeborne.selenide.conditions.Visible;
 import org.testng.annotations.Test;
 import org.testng.annotations.Test;
 import org.testng.annotations.Test;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Condition.*;
+
+import pages.*;
 import utils.ConfigReader;
 import base.TestBase;
 import io.qameta.allure.Description;
 import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import io.qameta.allure.Story;
-import pages.Actionspage;
-import pages.DropdownPage;
-import pages.FramesPage;
-import pages.LoginPage;
-import pages.WindowsPage;
 
 public class EndToEndDemoTest extends TestBase {
 		
@@ -24,6 +22,7 @@ public class EndToEndDemoTest extends TestBase {
     Actionspage actions = new Actionspage();
     FramesPage frames = new FramesPage();
     WindowsPage windows = new WindowsPage();
+    CheckboxPage checkboxes = new CheckboxPage();
     
     @Test(description = "End-to-End test using only XPath locators")
     @Description("Covers Login, Dropdown, DragDrop, Frames, Windows with XPath")
@@ -61,6 +60,13 @@ public class EndToEndDemoTest extends TestBase {
         windows.openNewWindowPage();
         windows.switchToNewWindow();
         windows.verifyNewWindow();
+
+        //checkboxes
+        open(baseUrl);
+        checkboxes.openCheckboxPage();
+        //$$("input[type='checkbox']").get(0).shouldBe(visible).shouldBe(enabled);
+        checkboxes.selectCheckbox(1);
+
     
     }
 }
