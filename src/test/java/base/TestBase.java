@@ -11,7 +11,7 @@ public class TestBase {
     public void setup() {
     	
     	Configuration.browserSize = "1920x1080";
-    	Configuration.timeout = 8000;
+    	Configuration.timeout = 10000;
     	open("https://the-internet.herokuapp.com/");
     }
     

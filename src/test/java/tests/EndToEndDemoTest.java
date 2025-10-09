@@ -23,12 +23,13 @@ public class EndToEndDemoTest extends TestBase {
     FramesPage frames = new FramesPage();
     WindowsPage windows = new WindowsPage();
     CheckboxPage checkboxes = new CheckboxPage();
+    Filedownloadpage filedownload= new Filedownloadpage();
     
     @Test(description = "End-to-End test using only XPath locators")
     @Description("Covers Login, Dropdown, DragDrop, Frames, Windows with XPath")
     @Severity(SeverityLevel.CRITICAL)
     @Story("UI Automation Demo")
-    public void fullE2ETest() {
+    public void fullE2ETest() throws InterruptedException {
 
         String username = ConfigReader.get("username");
         String password = ConfigReader.get("password");
@@ -65,9 +66,17 @@ public class EndToEndDemoTest extends TestBase {
         open(baseUrl);
         checkboxes.openCheckboxPage();
         //$$("input[type='checkbox']").get(0).shouldBe(visible).shouldBe(enabled);
+        Thread.sleep(3000);
+        checkboxes.selectCheckbox(2);
         checkboxes.selectCheckbox(1);
 
-    
+        //File Download
+        open(baseUrl);
+        filedownload.openFileDownloadPage();
+        filedownload.downloadFile();
+        //Thread.sleep(5000);
+
+
     }
 }
 
